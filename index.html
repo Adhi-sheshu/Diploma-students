@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Diploma Students - Free Study Materials</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Diploma Students</div>
+    <nav>
+      <button id="homeBtn" class="nav-btn">Home</button>
+      <button id="browseBtn" class="nav-btn">Browse</button>
+      <button id="contactBtn" class="nav-btn">Contact</button>
+      <button id="adminBtn" class="nav-btn">Admin Login</button>
+      <select id="themeSelect" aria-label="Theme selector" title="Theme">
+        <option value="default">Default</option>
+        <option value="blue">Blue</option>
+        <option value="dark">Dark</option>
+        <option value="green">Green</option>
+      </select>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Home -->
+    <section id="home" class="page">
+      <h1>Welcome Diploma Students</h1>
+      <p class="intro">This is a free collection of diploma study materials: notes, question papers and reference PDFs organized by year and branch. Browse, view and download files freely. Admins can sign in to upload new materials.</p>
+
+      <div class="quotes">
+        <h3>Quote for students</h3>
+        <blockquote id="quoteText">"Study hard, make your future bright."</blockquote>
+        <button id="nextQuote">Another quote</button>
+      </div>
+    </section>
+
+    <!-- Browse -->
+    <section id="browse" class="page hidden">
+      <h2>Browse Materials</h2>
+
+      <div class="filters">
+        <label>
+          Year:
+          <select id="yearSelect">
+            <option value="">-- All --</option>
+            <option value="1st">1st</option>
+            <option value="2nd">2nd</option>
+            <option value="3rd">3rd</option>
+          </select>
+        </label>
+
+        <label>
+          Branch:
+          <select id="branchSelect">
+            <option value="">-- All --</option>
+            <option value="CME">CME</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="MECH">MECH</option>
+            <option value="CCN">CCN</option>
+            <option value="CIVIL">CIVIL</option>
+          </select>
+        </label>
+
+        <label class="searchWrap">
+          <input type="search" id="searchInput" placeholder="Search by title..." />
+          <button id="searchBtn">Search</button>
+        </label>
+      </div>
+
+      <div id="materialsList" class="materialsList">
+        <!-- populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="page hidden">
+      <h2>Contact</h2>
+      <p>Phone: 9059657084</p>
+      <p>Email: <a href="mailto:katreddiadhisheshu@gmail.com">katreddiadhisheshu@gmail.com</a></p>
+    </section>
+
+    <!-- Admin / Upload (hidden unless admin signed in) -->
+    <section id="admin" class="page hidden">
+      <h2>Admin Upload</h2>
+      <div id="authArea">
+        <p>Sign in with Google (admin only) to upload.</p>
+        <button id="loginBtn">Sign in with Google</button>
+        <button id="logoutBtn" class="hidden">Sign out</button>
+        <div id="adminEmailDisplay" class="muted"></div>
+      </div>
+
+      <div id="uploadArea" class="hidden">
+        <form id="uploadForm">
+          <label>Title: <input type="text" id="title" required /></label>
+          <label>Year:
+            <select id="uploadYear" required>
+              <option value="1st">1st</option>
+              <option value="2nd">2nd</option>
+              <option value="3rd">3rd</option>
+            </select>
+          </label>
+          <label>Branch:
+            <select id="uploadBranch" required>
+              <option value="CME">CME</option>
+              <option value="ECE">ECE</option>
+              <option value="EEE">EEE</option>
+              <option value="MECH">MECH</option>
+              <option value="CCN">CCN</option>
+              <option value="CIVIL">CIVIL</option>
+            </select>
+          </label>
+          <label>Description (optional): <input type="text" id="description" /></label>
+          <label>PDF File: <input type="file" id="fileInput" accept="application/pdf" required /></label>
+          <button type="submit">Upload</button>
+        </form>
+
+        <div id="uploadStatus" class="muted"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal viewer -->
+  <div id="pdfModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modalContent">
+      <button id="closeModal" class="closeBtn">Close</button>
+      <iframe id="pdfViewer" src="" frameborder="0"></iframe>
+      <a id="downloadLink" href="" download>Download PDF</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <small>© Diploma Students — Free materials for study</small>
+  </footer>
+
+  <script src="firebase-config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

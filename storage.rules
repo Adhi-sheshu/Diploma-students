@@ -1,0 +1,11 @@
+// Storage rules — allow admins to upload. Public read of files.
+// Replace the admin email with your admin email if different.
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /materials/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email == 'katreddiadhisheshu@gmail.com';
+    }
+  }
+}
