@@ -1,0 +1,12 @@
+// Firestore security rules — only allow writes from authenticated admin email.
+// Replace 'katreddiadhisheshu@gmail.com' with your admin email if different.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /materials/{docId} {
+      allow read: if true; // anyone can read materials
+      allow create: if request.auth != null && request.auth.token.email == 'katreddiadhisheshu@gmail.com';
+      allow update, delete: if request.auth != null && request.auth.token.email == 'katreddiadhisheshu@gmail.com';
+    }
+  }
+}
